@@ -40,12 +40,12 @@
             <!-- Header -->
             <header class="bg-white shadow p-4 flex justify-between items-center">
                 <h1 class="text-2xl font-bold">Log Aktivitas</h1>
-                <div class="flex items-center space-x-4 relative group">
-                    <button class="flex items-center space-x-2 hover:text-blue-500 transition">
+                <div class="flex items-center space-x-4 relative">
+                    <button id="userMenuButton" onclick="toggleUserMenu()" class="flex items-center space-x-2 hover:text-blue-500 transition focus:outline-none" type="button">
                         <span class="text-sm font-semibold">Admin</span>
                         <img src="<?= BASE_URL ?>assets/img/undraw_profile.svg" class="w-8 h-8 rounded-full">
                     </button>
-                    <div class="hidden group-hover:block absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-50">
+                    <div id="userMenuDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-50">
                         <a href="?url=profile/index" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-t-lg">
                             <i class="fas fa-user mr-2"></i> Profile
                         </a>
@@ -126,6 +126,10 @@
     </div>
 
     <script>
+        function toggleUserMenu() {
+            document.getElementById('userMenuDropdown').classList.toggle('hidden');
+        }
+
         function openLogoutModal() {
             document.getElementById('logoutModal').classList.remove('hidden');
         }
@@ -133,6 +137,14 @@
         function closeLogoutModal() {
             document.getElementById('logoutModal').classList.add('hidden');
         }
+
+        document.addEventListener('click', function(e) {
+            var button = document.getElementById('userMenuButton');
+            var menu = document.getElementById('userMenuDropdown');
+            if (button && menu && !button.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
 
         // Close modal when clicking outside
         document.getElementById('logoutModal').addEventListener('click', function(e) {

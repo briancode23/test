@@ -21,7 +21,7 @@
         <div class="w-64 bg-slate-900 text-white flex flex-col">
             <div class="p-4 border-b border-slate-700">
                 <div class="flex items-center">
-                    <i class="bi bi-car-front text-2xl mr-2"></i>
+                    <i class="fas fa-car-side text-2xl mr-2"></i>
                     <span class="text-xl font-bold">Parkify</span>
                 </div>
             </div>
@@ -45,20 +45,18 @@
             <!-- Header -->
             <header class="bg-white shadow p-4 flex justify-between items-center">
                 <h1 class="text-2xl font-bold">Dashboard Admin</h1>
-                <div class="flex items-center space-x-4 relative">
-                    <div class="relative group">
-                        <button class="flex items-center space-x-2 hover:text-blue-500 transition" id="userMenuBtn">
-                            <span class="text-sm font-semibold">Admin</span>
-                            <img src="<?= BASE_URL ?>assets/img/undraw_profile.svg" class="w-8 h-8 rounded-full">
+                <div class="relative">
+                    <button id="userMenuBtn" type="button" onclick="toggleUserMenu()" class="flex items-center space-x-2 hover:text-blue-500 transition">
+                        <span class="text-sm font-semibold">Admin</span>
+                        <img src="<?= BASE_URL ?>assets/img/undraw_profile.svg" class="w-8 h-8 rounded-full">
+                    </button>
+                    <div id="userMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-50">
+                        <a href="?url=profile/index" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-t-lg">
+                            <i class="fas fa-user mr-2"></i>Profile
+                        </a>
+                        <button onclick="openLogoutModal()" type="button" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 border-t">
+                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
                         </button>
-                        <div class="hidden group-hover:block absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-50">
-                            <a href="?url=profile/index" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-t-lg">
-                                <i class="fas fa-user mr-2"></i> Profile
-                            </a>
-                            <button onclick="openLogoutModal()" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 border-t">
-                                <i class="fas fa-sign-out-alt mr-2"></i> Logout
-                            </button>
-                        </div>
                     </div>
                 </div>
             </header>
@@ -205,14 +203,24 @@
             document.getElementById('logoutModal').classList.add('hidden');
         }
 
-        // Close modal when clicking outside
+        function toggleUserMenu() {
+            document.getElementById('userMenu').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', function(e) {
+            var userMenu = document.getElementById('userMenu');
+            var userMenuBtn = document.getElementById('userMenuBtn');
+            if (userMenu && userMenuBtn && !userMenu.contains(e.target) && !userMenuBtn.contains(e.target)) {
+                userMenu.classList.add('hidden');
+            }
+        });
+
         document.getElementById('logoutModal').addEventListener('click', function(e) {
             if (e.target === this) {
                 closeLogoutModal();
             }
         });
 
-        // Close modal on Escape key
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 closeLogoutModal();

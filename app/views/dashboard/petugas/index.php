@@ -28,9 +28,9 @@
                 </ul>
             </nav>
             <div class="p-4 border-t border-slate-700">
-                <a href="?url=auth/logout" class="block py-2 px-4 rounded hover:bg-red-600 transition text-center font-semibold">
+                <button type="button" onclick="openLogoutModal()" class="w-full py-2 px-4 rounded hover:bg-red-600 transition font-semibold text-white">
                     <i class="fas fa-sign-out-alt mr-2"></i>Logout
-                </a>
+                </button>
             </div>
         </div>
         <!-- End of Sidebar -->
@@ -178,8 +178,46 @@
         </div>
     </div>
 
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 z-50">
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-2xl max-w-md w-full mx-4">
+            <div class="p-6 border-b border-gray-200">
+                <h3 class="text-lg font-bold text-gray-900">Yakin untuk keluar?</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-gray-600">Klik "Logout" dibawah jika anda yakin mengakhiri sesi.</p>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex space-x-3 justify-end">
+                <button onclick="closeLogoutModal()" class="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 font-semibold">
+                    Batal
+                </button>
+                <a href="?url=auth/logout" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-semibold">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // Add any interactive scripts here
+        function openLogoutModal() {
+            document.getElementById('logoutModal').classList.remove('hidden');
+        }
+
+        function closeLogoutModal() {
+            document.getElementById('logoutModal').classList.add('hidden');
+        }
+
+        document.getElementById('logoutModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLogoutModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLogoutModal();
+            }
+        });
     </script>
 </body>
 </html>

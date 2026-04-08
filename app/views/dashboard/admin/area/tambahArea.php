@@ -184,25 +184,20 @@
                         <div class="topbar-divider d-none d-sm-block"></div>
 
                         <!-- Nav Item - User Information -->
-                        <li class="nav-item dropdown no-arrow">
-                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Douglas McGee</span>
-                                <img class="img-profile rounded-circle"
-                                src="<?= BASE_URL ?>assets/img/undraw_profile.svg">
-                            </a>
-                            <!-- Dropdown - User Information -->
-                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
-                                aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Profile
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href=# data-toggle="modal" data-target="#logoutModal">
-                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Logout
-                                </a>
+                        <li class="nav-item">
+                            <div class="relative">
+                                <button id="userMenuBtn" type="button" onclick="toggleUserMenu()" class="flex items-center space-x-2 text-gray-600 hover:text-blue-500 transition">
+                                    <span class="text-sm font-semibold">Douglas McGee</span>
+                                    <img class="w-8 h-8 rounded-full" src="<?= BASE_URL ?>assets/img/undraw_profile.svg">
+                                </button>
+                                <div id="userMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-50">
+                                    <a href="?url=profile/index" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-t-lg">
+                                        <i class="fas fa-user mr-2"></i>Profile
+                                    </a>
+                                    <button onclick="openLogoutModal()" type="button" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 border-t">
+                                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                    </button>
+                                </div>
                             </div>
                         </li>
 
@@ -299,6 +294,18 @@
         function closeLogoutModal() {
             document.getElementById('logoutModal').classList.add('hidden');
         }
+
+        function toggleUserMenu() {
+            document.getElementById('userMenu').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', function(e) {
+            var userMenu = document.getElementById('userMenu');
+            var userMenuBtn = document.getElementById('userMenuBtn');
+            if (userMenu && userMenuBtn && !userMenu.contains(e.target) && !userMenuBtn.contains(e.target)) {
+                userMenu.classList.add('hidden');
+            }
+        });
 
         // Close modal when clicking outside
         document.getElementById('logoutModal').addEventListener('click', function(e) {

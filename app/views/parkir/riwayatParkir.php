@@ -19,12 +19,23 @@
                     <span class="text-xl font-bold">Parkify</span>
                 </div>
             </div>
+            <?php $role = strtolower($_SESSION['user']['role'] ?? 'petugas'); ?>
             <nav class="flex-1 p-4 overflow-y-auto">
                 <ul class="space-y-2">
                     <li><a href="?url=dashboard/index" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</a></li>
-                    <li><a href="?url=parkir/index" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-list mr-2"></i>Daftar Parkir Aktif</a></li>
-                    <li><a href="?url=parkir/masuk" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-car mr-2"></i>Parkir Masuk</a></li>
-                    <li><a href="?url=parkir/riwayat" class="block py-2 px-4 rounded hover:bg-slate-700 bg-slate-700"><i class="fas fa-history mr-2"></i>Riwayat Parkir</a></li>
+                    <?php if ($role === 'admin'): ?>
+                        <li><a href="?url=admin/daftarUser" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-users mr-2"></i>Daftar User</a></li>
+                        <li><a href="?url=admin/tambahUser" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-user-plus mr-2"></i>Tambah User</a></li>
+                        <li><a href="?url=parkir/area" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-parking mr-2"></i>Area</a></li>
+                        <li><a href="?url=parkir/tarif" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-wrench mr-2"></i>Tarif</a></li>
+                        <li><a href="?url=parkir/masuk" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-car mr-2"></i>Parkir Masuk</a></li>
+                        <li><a href="?url=parkir/riwayat" class="block py-2 px-4 rounded bg-slate-700"><i class="fas fa-history mr-2"></i>Riwayat Parkir</a></li>
+                        <li><a href="?url=log/index" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-list mr-2"></i>Log Aktivitas</a></li>
+                    <?php else: ?>
+                        <li><a href="?url=parkir/index" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-list mr-2"></i>Daftar Parkir Aktif</a></li>
+                        <li><a href="?url=parkir/masuk" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-car mr-2"></i>Parkir Masuk</a></li>
+                        <li><a href="?url=parkir/riwayat" class="block py-2 px-4 rounded bg-slate-700"><i class="fas fa-history mr-2"></i>Riwayat Parkir</a></li>
+                    <?php endif; ?>
                 </ul>
             </nav>
         </div>
@@ -35,12 +46,12 @@
             <!-- Header -->
             <header class="bg-white shadow p-4 flex justify-between items-center">
                 <h1 class="text-2xl font-bold">Riwayat Parkir</h1>
-                <div class="flex items-center space-x-4 relative group">
-                    <button class="flex items-center space-x-2 hover:text-blue-500 transition">
-                        <span class="text-sm font-semibold">Petugas</span>
+                <div class="flex items-center space-x-4 relative">
+                    <button id="userMenuButton" onclick="toggleUserMenu()" class="flex items-center space-x-2 hover:text-blue-500 transition focus:outline-none" type="button">
+                        <span class="text-sm font-semibold"><?= htmlspecialchars(ucfirst($role)) ?></span>
                         <img src="<?= BASE_URL ?>assets/img/undraw_profile.svg" class="w-8 h-8 rounded-full">
                     </button>
-                    <div class="hidden group-hover:block absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-50">
+                    <div id="userMenuDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-50">
                         <a href="?url=profile/index" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-t-lg">
                             <i class="fas fa-user mr-2"></i> Profile
                         </a>
@@ -109,8 +120,8 @@
     </div>
 
     <!-- Logout Modal -->
-    <div id="logoutModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-2xl max-w-md w-full mx-4">
+    <div id="logoutModal" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 z-50">
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-2xl max-w-md w-full mx-4">
             <div class="p-6 border-b border-gray-200">
                 <h3 class="text-lg font-bold text-gray-900">Yakin untuk keluar?</h3>
             </div>
@@ -129,6 +140,10 @@
     </div>
 
     <script>
+        function toggleUserMenu() {
+            document.getElementById('userMenuDropdown').classList.toggle('hidden');
+        }
+
         function openLogoutModal() {
             document.getElementById('logoutModal').classList.remove('hidden');
         }
@@ -136,6 +151,14 @@
         function closeLogoutModal() {
             document.getElementById('logoutModal').classList.add('hidden');
         }
+
+        document.addEventListener('click', function(e) {
+            var button = document.getElementById('userMenuButton');
+            var menu = document.getElementById('userMenuDropdown');
+            if (button && menu && !button.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
 
         // Close modal when clicking outside
         document.getElementById('logoutModal').addEventListener('click', function(e) {
@@ -151,151 +174,3 @@
             }
         });
     </script>
-</body>
-</html>
-
-                    <!-- ================= TABEL PARKIR AKTIF ================= -->
-                    <div class="card shadow mb-4">
-
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold">
-                                Riwayat Parkir Kendaraan
-                            </h6>
-                        </div>
-
-                        <div class="card-body">
-
-                            <div class="table-responsive">
-
-                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
-
-                                    <thead>
-                                        <tr>
-                                            <th>No</th>
-                                            <th>Plat</th>
-                                            <th>Masuk</th>
-                                            <th>Keluar</th>
-                                            <th>Durasi</th>
-                                            <th>Total</th>
-                                            <th>Area</th>
-                                            <th>Petugas</th>
-                                            <th>Aksi</th>
-                                        </tr>
-                                    </thead>
-                                    <tfoot>
-                                        <tr>
-                                            <th>No</th>
-                                            <th>Plat</th>
-                                            <th>Masuk</th>
-                                            <th>Keluar</th>
-                                            <th>Durasi</th>
-                                            <th>Total</th>
-                                            <th>Area</th>
-                                            <th>Petugas</th>
-                                            <th>Aksi</th>
-                                        </tr>
-
-                                    </tfoot>
-
-                                    <tbody>
-                                        <?php $no = 1; foreach ($parkir as $row): ?>
-                                        <tr>
-                                            <td><?= $no++ ?></td>
-                                            <td><?= $row['plat_nomor'] ?></td>
-                                            <td><?= $row['waktu_masuk'] ?></td>
-                                            <td><?= $row['waktu_keluar'] ?></td>
-                                            <td><?= $row['durasi_jam'] ?> jam</td>
-                                            <td>Rp <?= number_format($row['biaya_total']) ?></td>
-                                            <td><?= $row['nama_area'] ?></td>
-                                            <td><?= $row['nama_lengkap'] ?></td>
-                                            <td>
-                                                <a href="?url=parkir/struk/<?= $row['id_parkir'] ?>"
-                                                    class="btn btn-sm btn-success">
-                                                    Struk
-                                                </a>
-                                            </td>
-                                        </tr>
-                                        <?php endforeach; ?>
-                                    </tbody>
-
-                                </table>
-
-                            </div>
-
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- END container-fluid -->
-
-            <!-- End of Main Content -->
-
-            <!-- Footer -->
-            <footer class="sticky-footer bg-white">
-                <div class="container my-auto">
-                    <div class="text-center my-auto">
-                        <span>© Parkify 2026</span>
-                    </div>
-                </div>
-            </footer>
-            <!-- End of Footer -->
-
-        </div>
-        <!-- End of Content Wrapper -->
-
-    </div>
-    <!-- End of Page Wrapper -->
-
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
-
-    <!-- Logout Modal-->
-    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Yakin untuk keluar?</h5>
-                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    Click "Logout" dibawah jika anda yakin mengakhiri sesi.
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Batal</button>
-                    <a class="btn btn-primary" href="?url=auth/logout">Logout</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- JS -->
-    <script src="<?= BASE_URL ?>assets/vendor/jquery/jquery.min.js"></script>
-    <script src="<?= BASE_URL ?>assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Core plugin JavaScript-->
-    <script src="<?= BASE_URL ?>assets/vendor/jquery-easing/jquery.easing.min.js"></script>
-
-    <!-- Custom scripts for all pages-->
-    <script src="<?= BASE_URL ?>assets/js/sb-admin-2.min.js"></script>
-
-    <!-- Page level plugins -->
-    <script src="<?= BASE_URL ?>assets/vendor/datatables/jquery.dataTables.min.js"></script>
-    <script src="<?= BASE_URL ?>assets/vendor/datatables/dataTables.bootstrap4.min.js"></script>
-
-    <!-- Page level custom scripts -->
-    <script src="<?= BASE_URL ?>assets/js/demo/datatables-demo.js"></script>
-
-    <script>
-        $(document).ready(function() {
-            $('#dataTable').DataTable();
-        });
-    </script>
-
-</body>
-</html>
