@@ -7,45 +7,73 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
-    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
-        <div class="text-center mb-6">
-            <i class="bi bi-box-arrow-in-right text-4xl text-blue-500 mb-4"></i>
-            <h1 class="text-2xl font-bold text-gray-900">Login Parkify</h1>
+<body class="bg-gradient-to-br from-slate-900 to-slate-700 flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-md">
+        <!-- Card Container -->
+        <div class="bg-white p-8 rounded-xl shadow-2xl">
+            <!-- Logo & Title -->
+            <div class="text-center mb-8">
+                <div class="flex justify-center mb-4">
+                    <div class="bg-blue-500 rounded-full p-4">
+                        <i class="fas fa-parking text-white text-3xl"></i>
+                    </div>
+                </div>
+                <h1 class="text-3xl font-bold text-slate-900 mb-2">Parkify</h1>
+                <p class="text-gray-600">Sistem Manajemen Parkir Cerdas</p>
+            </div>
+
+            <!-- Error Message -->
             <?php if (!empty($error)): ?>
-                <p class="text-red-500 mt-2"><?= $error ?></p>
+                <div class="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded">
+                    <p class="text-red-700 font-semibold"><?= htmlspecialchars($error) ?></p>
+                </div>
             <?php endif; ?>
+
+            <!-- Login Form -->
+            <form action="?url=auth/login" method="POST" class="space-y-4">
+                <div>
+                    <label for="username" class="block text-sm font-semibold text-gray-700 mb-2">Username</label>
+                    <input type="text" id="username" name="username" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Masukkan username" required>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+                    <input type="password" id="password" name="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Masukkan password" required>
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="remember" name="remember" class="w-4 h-4 text-blue-500 rounded focus:ring-blue-500">
+                    <label for="remember" class="ml-2 text-sm text-gray-700">Ingat saya</label>
+                </div>
+
+                <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition duration-200">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="my-6 flex items-center">
+                <div class="flex-1 border-t border-gray-300"></div>
+                <span class="px-3 text-gray-500 text-sm">atau</span>
+                <div class="flex-1 border-t border-gray-300"></div>
+            </div>
+
+            <!-- Links -->
+            <div class="space-y-2 text-center">
+                <p class="text-gray-600">
+                    <a href="?url=auth/forgotPassword" class="text-blue-500 hover:text-blue-600 font-semibold">Lupa password?</a>
+                </p>
+                <p class="text-gray-600">
+                    Belum punya akun?
+                    <a href="?url=auth/store" class="text-blue-500 hover:text-blue-600 font-semibold">Daftar di sini</a>
+                </p>
+            </div>
         </div>
-        <form action="?url=auth/login" method="POST">
-            <div class="mb-4">
-                <input type="text" name="username" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Username" required>
-            </div>
-            <div class="mb-4">
-                <input type="password" name="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Password" required>
-            </div>
-            <div class="mb-4 flex items-center">
-                <input type="checkbox" name="remember" id="remember" class="mr-2">
-                <label for="remember" class="text-gray-700">Ingat Saya</label>
-            </div>
-            <button type="submit" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600">Login</button>
-        </form>
-        <hr class="my-6">
-        <div class="text-center">
-            <a class="text-blue-500 hover:underline" href="?url=auth/forgotPassword">Lupa Password?</a>
-        </div>
-        <div class="text-center mt-2">
-            <a class="text-blue-500 hover:underline" href="?url=auth/store">Buat satu akun!</a>
+
+        <!-- Footer -->
+        <div class="text-center mt-8 text-gray-400 text-sm">
+            <p>© 2026 Parkify. All rights reserved.</p>
         </div>
     </div>
 </body>
-</html>
-
-    <!-- Core plugin JavaScript-->
-    <script src="<?= BASE_URL ?>assets/vendor/jquery-easing/jquery.easing.min.js"></script>
-
-    <!-- Custom scripts for all pages-->
-    <script src="<?= BASE_URL ?>assets/js/sb-admin-2.min.js"></script>
-
-</body>
-
 </html>

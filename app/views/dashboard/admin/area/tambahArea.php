@@ -2,29 +2,12 @@
 <html lang="en">
 
 <head>
-
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
-
     <title>Parkify - Tambah Area</title>
-
-    <!-- Custom fonts for this template -->
-    <link href="<?= BASE_URL ?>assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-    <link
-    href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-    rel="stylesheet">
-
-    <!-- Custom styles for this template -->
-    <link href="<?= BASE_URL ?>assets/css/sb-admin-2.min.css" rel="stylesheet">
-
-    <!-- Custom styles for this page -->
-    <link href="<?= BASE_URL ?>assets/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
-
-    <link href="<?= BASE_URL ?>assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 
 <body id="page-top">
@@ -231,131 +214,106 @@
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
 
-                    <!-- Page Heading -->
-                    <h1 class="h3 mb-4 text-gray-800">Tambah Area Parkir</h1>
-                    <p class="mb-4">
-                        <a target="_blank"
-                            href="#"></a>
-                    </p>
-
-                    <!-- DataTales Example -->
-                    <div class="card shadow">
-                        <div class="card-body">
-                            <?php if (isset($_SESSION['errors'])) : ?>
-                            <div class="alert alert-danger">
-                                <ul>
-                                    <?php foreach ($_SESSION['errors'] as $error) : ?>
-                                    <li><?= $error ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            </div>
-                            <?php unset($_SESSION['errors']); ?>
-                            <?php endif; ?>
-
-                            <form method="POST" action="?url=area/store">
-                                <div class="form-group">
-                                    <label>Nama Area</label>
-                                    <input type="text" name="nama_area" class="form-control <?= isset($_SESSION['errors']['nama_area']) ? 'is-invalid' : '' ?>" value="<?= $_SESSION['old']['nama_area'] ?? '' ?>">
-                                    <?php if (isset($_SESSION['errors']['nama_area'])) : ?>
-                                    <div class="invalid-feedback">
-                                        <?= $_SESSION['errors']['nama_area'] ?>
-                                    </div>
-                                    <?php endif; ?>
-                                </div>
-                                <div class="form-group">
-                                    <label>Kapasitas</label>
-                                    <input type="number" name="kapasitas" class="form-control <?= isset($_SESSION['errors']['kapasitas']) ? 'is-invalid' : '' ?>" min="1" value="<?= $_SESSION['old']['kapasitas'] ?? '' ?>">
-                                    <?php if (isset($_SESSION['errors']['kapasitas'])) : ?>
-                                    <div class="invalid-feedback">
-                                        <?= $_SESSION['errors']['kapasitas'] ?>
-                                    </div>
-                                    <?php endif; ?>
-                                </div>
-                                <div class="form-group">
-                                    <label>Keterangan</label>
-                                    <textarea name="keterangan" class="form-control <?= isset($_SESSION['errors']['keterangan']) ? 'is-invalid' : '' ?>" rows="3"><?= $_SESSION['old']['keterangan'] ?? '' ?></textarea>
-                                    <?php if (isset($_SESSION['errors']['keterangan'])) : ?>
-                                    <div class="invalid-feedback">
-                                        <?= $_SESSION['errors']['keterangan'] ?>
-                                    </div>
-                                    <?php endif; ?>
-                                </div>
-                                <button class="btn btn-primary">
-                                    <i class="fas fa-save"></i> Simpan
-                                </button>
-                                <a href="?url=area/index" class="btn btn-secondary"> Batal </a>
-                            </form>
-                            <?php unset($_SESSION['old']); ?>
-
+                <!-- Add Area Form -->
+                <div class="bg-white p-6 rounded-lg shadow max-w-2xl">
+                    <?php if (isset($_SESSION['errors'])) : ?>
+                        <div class="mb-4 p-4 bg-red-50 border-l-4 border-red-500 rounded">
+                            <p class="text-red-700 font-semibold mb-2">Error:</p>
+                            <ul class="text-red-600 text-sm space-y-1">
+                                <?php foreach ($_SESSION['errors'] as $error) : ?>
+                                    <li>• <?= htmlspecialchars($error) ?></li>
+                                <?php endforeach; ?>
+                            </ul>
                         </div>
-                    </div>
+                        <?php unset($_SESSION['errors']); ?>
+                    <?php endif; ?>
 
+                    <form method="POST" action="?url=area/store" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Area</label>
+                            <input type="text" name="nama_area" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" value="<?= $_SESSION['old']['nama_area'] ?? '' ?>" required>
+                            <?php if (isset($_SESSION['errors']['nama_area'])) : ?>
+                                <p class="text-red-600 text-sm mt-1"><?= $_SESSION['errors']['nama_area'] ?></p>
+                            <?php endif; ?>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Kapasitas</label>
+                            <input type="number" name="kapasitas" min="1" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" value="<?= $_SESSION['old']['kapasitas'] ?? '' ?>" required>
+                            <?php if (isset($_SESSION['errors']['kapasitas'])) : ?>
+                                <p class="text-red-600 text-sm mt-1"><?= $_SESSION['errors']['kapasitas'] ?></p>
+                            <?php endif; ?>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Keterangan</label>
+                            <textarea name="keterangan" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"><?= $_SESSION['old']['keterangan'] ?? '' ?></textarea>
+                            <?php if (isset($_SESSION['errors']['keterangan'])) : ?>
+                                <p class="text-red-600 text-sm mt-1"><?= $_SESSION['errors']['keterangan'] ?></p>
+                            <?php endif; ?>
+                        </div>
+
+                        <div class="pt-4 space-x-3 flex">
+                            <button type="submit" class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold transition">
+                                <i class="fas fa-save mr-2"></i>Simpan
+                            </button>
+                            <a href="?url=parkir/area" class="inline-block bg-gray-400 hover:bg-gray-500 text-white px-6 py-2 rounded-lg font-semibold transition">
+                                <i class="fas fa-times mr-2"></i>Batal
+                            </a>
+                        </div>
+                    </form>
+                    <?php unset($_SESSION['old']); ?>
                 </div>
-                <!-- /.container-fluid -->
+            </main>
+            <!-- End of Content -->
 
-            </div>
-            <!-- End of Main Content -->
-
-            <!-- Footer -->
-            <footer class="sticky-footer bg-white">
-                <div class="container my-auto">
-                    <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; Parkify 2026</span>
-                    </div>
-                </div>
-            </footer>
-            <!-- End of Footer -->
-
-        </div>
-        <!-- End of Content Wrapper -->
-
-    </div>
-    <!-- End of Page Wrapper -->
-
-    <!-- Scroll to Top Button-->
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
-
-    <!-- Logout Modal-->
-    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Yakin untuk keluar?</h5>
-                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    Click "Logout" dibawah jika anda yakin mengakhiri sesi.
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Batal</button>
-                    <a class="btn btn-primary" href="?url=auth/logout">Logout</a>
-                </div>
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap core JavaScript-->
-    <script src="<?= BASE_URL ?>assets/vendor/jquery/jquery.min.js"></script>
-    <script src="<?= BASE_URL ?>assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-2xl max-w-md w-full mx-4">
+            <div class="p-6 border-b border-gray-200">
+                <h3 class="text-lg font-bold text-gray-900">Yakin untuk keluar?</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-gray-600">Klik "Logout" dibawah jika anda yakin mengakhiri sesi.</p>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex space-x-3 justify-end">
+                <button onclick="closeLogoutModal()" class="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 font-semibold">
+                    Batal
+                </button>
+                <a href="?url=auth/logout" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-semibold">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
 
-    <!-- Core plugin JavaScript-->
-    <script src="<?= BASE_URL ?>assets/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script>
+        function openLogoutModal() {
+            document.getElementById('logoutModal').classList.remove('hidden');
+        }
 
-    <!-- Custom scripts for all pages-->
-    <script src="<?= BASE_URL ?>assets/js/sb-admin-2.min.js"></script>
+        function closeLogoutModal() {
+            document.getElementById('logoutModal').classList.add('hidden');
+        }
 
-    <!-- Page level plugins -->
-    <script src="<?= BASE_URL ?>assets/vendor/datatables/jquery.dataTables.min.js"></script>
-    <script src="<?= BASE_URL ?>assets/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+        // Close modal when clicking outside
+        document.getElementById('logoutModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLogoutModal();
+            }
+        });
 
-    <!-- Page level custom scripts -->
-    <script src="<?= BASE_URL ?>assets/js/demo/datatables-demo.js"></script>
-
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLogoutModal();
+            }
+        });
+    </script>
 </body>
 
 </html>

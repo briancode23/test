@@ -3,221 +3,156 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Parkify - Riwayat Parkir</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Fonts & Icons -->
-    <link href="<?= BASE_URL ?>assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-    <link href="<?= BASE_URL ?>assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
-
-    <!-- SB Admin 2 (TETAP) -->
-    <link href="<?= BASE_URL ?>assets/css/sb-admin-2.min.css" rel="stylesheet">
-
-    <link href="<?= BASE_URL ?>assets/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
-
+    <title>Parkify - Riwayat Parkir</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 
-<body id="page-top">
-
-    <div id="wrapper">
-
-        <!-- ===== SIDEBAR ===== -->
-        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-
-            <!-- Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="?url=petugas/index">
-                <div class="sidebar-brand-icon">
-                    <i class="bi bi-car-front"></i>
+<body class="bg-gray-100">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-slate-900 text-white flex flex-col">
+            <div class="p-4 border-b border-slate-700">
+                <div class="flex items-center">
+                    <i class="fas fa-car-side text-2xl mr-2"></i>
+                    <span class="text-xl font-bold">Parkify</span>
                 </div>
-                <div class="sidebar-brand-text mx-3">
-                    Parkify
-                </div>
-            </a>
-
-            <hr class="sidebar-divider my-0">
-
-            <!-- Dashboard -->
-            <li class="nav-item">
-                <a class="nav-link" href="?url=dashboard/index">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Dashboard <?= htmlspecialchars($roleText); ?></span>
-                </a>
-            </li>
-
-            <?php if ($_SESSION['user']['role'] == 'petugas'): ?>
-
-            <hr class="sidebar-divider">
-
-            <div class="sidebar-heading">
-                Operasional Parkir
             </div>
+            <nav class="flex-1 p-4 overflow-y-auto">
+                <ul class="space-y-2">
+                    <li><a href="?url=dashboard/index" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</a></li>
+                    <li><a href="?url=parkir/index" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-list mr-2"></i>Daftar Parkir Aktif</a></li>
+                    <li><a href="?url=parkir/masuk" class="block py-2 px-4 rounded hover:bg-slate-700"><i class="fas fa-car mr-2"></i>Parkir Masuk</a></li>
+                    <li><a href="?url=parkir/riwayat" class="block py-2 px-4 rounded hover:bg-slate-700 bg-slate-700"><i class="fas fa-history mr-2"></i>Riwayat Parkir</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- End of Sidebar -->
 
-            <li class="nav-item">
-                <a class="nav-link" href="?url=parkir/index">
-                    <i class="bi bi-cone-striped"></i>
-                    <span>Daftar Parkir Aktif</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="?url=parkir/masuk">
-                    <i class="bi bi-box-arrow-in-right"></i>
-                    <span>Parkir Masuk</span>
-                </a>
-            </li>
-
-            <li class="nav-item active">
-                <a class="nav-link" href="?url=parkir/riwayat">
-                    <i class="bi bi-clock-history"></i>
-                    <span>Riwayat Parkir</span>
-                </a>
-            </li>
-
-            <hr class="sidebar-divider d-none d-md-block">
-
-            <div class="text-center d-none d-md-inline">
-                <button class="rounded-circle border-0" id="sidebarToggle"></button>
-            </div>
-
-            <?php elseif ($_SESSION['user']['role'] == 'admin'): ?>
-            <!-- Divider -->
-            <hr class="sidebar-divider my-0">
-
-            <!-- Divider -->
-            <hr class="sidebar-divider">
-
-            <!-- Heading -->
-            <div class="sidebar-heading">
-                Operasional Admin
-            </div>
-
-            <li class="nav-item">
-                <a class="nav-link" href="?url=admin/daftarUser">
-                    <i class="fas fa-users"></i>
-                    <span>Daftar User</span></a>
-            </li>
-
-            <!-- Nav Item - Pages Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link" href="?url=admin/tambahUser">
-                    <i class="bi bi-person-add"></i>
-                    <span>Tambah User</span>
-                </a>
-            </li>
-
-            <!-- Nav Item - Utilities Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
-                    aria-expanded="true" aria-controls="collapseUtilities">
-                    <i class="bi bi-cone-striped"></i>
-                    <span>Area</span>
-                </a>
-                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Utilitas Area:</h6>
-                        <a class="collapse-item" href="?url=admin/daftarArea">Daftar Area</a>
-                        <a class="collapse-item" href="?url=admin/tambahArea">Tambah Area</a>
-                        <a class="collapse-item" href="?url=admin/editArea">Edit Area</a>
-                    </div>
-                </div>
-            </li>
-
-            <!-- Divider -->
-            <hr class="sidebar-divider">
-
-            <!-- Heading -->
-            <div class="sidebar-heading">
-                Menu Parkir
-            </div>
-
-            <!-- Nav Item - Pages Collapse Menu -->
-            <li class="nav-item active">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
-                    aria-expanded="true" aria-controls="collapsePages">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Parkir Action</span>
-                </a>
-                <div id="collapsePages" class="collapse show" aria-labelledby="headingPages" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Utilitas Parkir:</h6>
-                        <a class="collapse-item" href="?url=parkir/tarif">Manajemen Tarif</a>
-                        <a class="collapse-item" href="?url=parkir/masuk">Parkir Masuk</a>
-                        <a class="collapse-item active" href="?url=parkir/riwayat">Riwayat Parkir</a>
-                        <a class="collapse-item" href="?url=parkir/index">Daftar Parkir</a>
-                    </div>
-                </div>
-            </li>
-
-            <!-- Nav Item - Tables -->
-            <li class="nav-item">
-                <a class="nav-link" href="?url=log/index">
-                    <i class="fas fa-list"></i>
-                    <span>Log Aktivitas</span></a>
-            </li>
-
-            <!-- Divider -->
-            <hr class="sidebar-divider d-none d-md-block">
-
-            <!-- Sidebar Toggler (Sidebar) -->
-            <div class="text-center d-none d-md-inline">
-                <button class="rounded-circle border-0" id="sidebarToggle"></button>
-            </div>
-            <?php endif; ?>
-        </ul>
-        <!-- ===== END SIDEBAR ===== -->
-
-        <!-- ===== CONTENT WRAPPER ===== -->
-        <div id="content-wrapper" class="d-flex flex-column">
-
-            <div id="content">
-
-                <!-- ===== TOPBAR ===== -->
-                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 shadow">
-
-                    <button id="sidebarToggleTop" class="btn btn-link d-md-none">
-                        <i class="fa fa-bars"></i>
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-white shadow p-4 flex justify-between items-center">
+                <h1 class="text-2xl font-bold">Riwayat Parkir</h1>
+                <div class="flex items-center space-x-4 relative group">
+                    <button class="flex items-center space-x-2 hover:text-blue-500 transition">
+                        <span class="text-sm font-semibold">Petugas</span>
+                        <img src="<?= BASE_URL ?>assets/img/undraw_profile.svg" class="w-8 h-8 rounded-full">
                     </button>
+                    <div class="hidden group-hover:block absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-50">
+                        <a href="?url=profile/index" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-t-lg">
+                            <i class="fas fa-user mr-2"></i> Profile
+                        </a>
+                        <button onclick="openLogoutModal()" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 border-t">
+                            <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <!-- End of Header -->
 
-                    <ul class="navbar-nav ml-auto">
-                        <div class="topbar-divider d-none d-sm-block"></div>
+            <!-- Content -->
+            <main class="p-6 space-y-6 flex-1 overflow-y-auto">
+                <!-- History Table -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h2 class="text-xl font-bold mb-6">Daftar Riwayat Parkir</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="border-b-2 border-gray-300">
+                                <tr>
+                                    <th class="pb-3 font-semibold text-gray-700">No</th>
+                                    <th class="pb-3 font-semibold text-gray-700">Plat Nomor</th>
+                                    <th class="pb-3 font-semibold text-gray-700">Waktu Masuk</th>
+                                    <th class="pb-3 font-semibold text-gray-700">Waktu Keluar</th>
+                                    <th class="pb-3 font-semibold text-gray-700">Durasi</th>
+                                    <th class="pb-3 font-semibold text-gray-700">Total Biaya</th>
+                                    <th class="pb-3 font-semibold text-gray-700">Area</th>
+                                    <th class="pb-3 font-semibold text-gray-700">Petugas</th>
+                                    <th class="pb-3 font-semibold text-gray-700">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php if (isset($parkir) && !empty($parkir)): ?>
+                                    <?php $no = 1; foreach ($parkir as $row): ?>
+                                        <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                            <td class="py-3"><?= $no++ ?></td>
+                                            <td class="py-3 font-semibold"><?= htmlspecialchars($row['plat_nomor']) ?></td>
+                                            <td class="py-3 text-sm"><?= htmlspecialchars($row['waktu_masuk']) ?></td>
+                                            <td class="py-3 text-sm"><?= htmlspecialchars($row['waktu_keluar']) ?></td>
+                                            <td class="py-3"><?= $row['durasi_jam'] ?> jam</td>
+                                            <td class="py-3 font-semibold">Rp <?= number_format($row['biaya_total'], 0, ',', '.') ?></td>
+                                            <td class="py-3"><?= htmlspecialchars($row['nama_area']) ?></td>
+                                            <td class="py-3"><?= htmlspecialchars($row['nama_lengkap']) ?></td>
+                                            <td class="py-3">
+                                                <a href="?url=parkir/struk/<?= $row['id_parkir'] ?>" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1 rounded-lg text-sm font-semibold transition">
+                                                    <i class="fas fa-receipt mr-1"></i>Struk
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                <?php else: ?>
+                                    <tr>
+                                        <td colspan="9" class="py-8 text-center text-gray-500">
+                                            <i class="fas fa-inbox text-4xl mb-4 block text-gray-300"></i>
+                                            Tidak ada data riwayat parkir
+                                        </td>
+                                    </tr>
+                                <?php endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+            <!-- End of Content -->
+        </div>
+    </div>
 
-                        <li class="nav-item dropdown no-arrow">
-                            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Petugas</span>
-                                <img class="img-profile rounded-circle"
-                                src="<?= BASE_URL ?>assets/img/undraw_profile.svg">
-                            </a>
-                            <div class="dropdown-menu dropdown-menu-right shadow">
-                                <a class="dropdown-item" href="?url=profile/index">
-                                    <i class="fas fa-user mr-2"></i> Profile
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
-                                    <i class="fas fa-sign-out-alt mr-2"></i> Logout
-                                </a>
-                            </div>
-                        </li>
-                    </ul>
-                </nav>
-                <!-- ===== END TOPBAR ===== -->
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-2xl max-w-md w-full mx-4">
+            <div class="p-6 border-b border-gray-200">
+                <h3 class="text-lg font-bold text-gray-900">Yakin untuk keluar?</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-gray-600">Klik "Logout" dibawah jika anda yakin mengakhiri sesi.</p>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex space-x-3 justify-end">
+                <button onclick="closeLogoutModal()" class="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 font-semibold">
+                    Batal
+                </button>
+                <a href="?url=auth/logout" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-semibold">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
 
-                <!-- ===== PAGE CONTENT ===== -->
-                <!-- ================= FORM PARKIR MASUK ================= -->
-                <div class="container-fluid">
+    <script>
+        function openLogoutModal() {
+            document.getElementById('logoutModal').classList.remove('hidden');
+        }
 
-                    <h1 class="h3 mb-4 text-gray-800">Manajemen Parkir</h1>
+        function closeLogoutModal() {
+            document.getElementById('logoutModal').classList.add('hidden');
+        }
 
-                    <!-- Tombol Parkir Masuk -->
-                    <a href="?url=parkir/masuk" class="btn btn-primary mb-3">
-                        + Parkir Masuk
-                    </a>
+        // Close modal when clicking outside
+        document.getElementById('logoutModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLogoutModal();
+            }
+        });
 
-
-
-
-
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLogoutModal();
+            }
+        });
+    </script>
+</body>
+</html>
 
                     <!-- ================= TABEL PARKIR AKTIF ================= -->
                     <div class="card shadow mb-4">

@@ -1,5 +1,5 @@
 <?php
-define('BASE_URL', 'http://localhost:8000/ukk_2026/public/');
+define('BASE_URL', 'http://localhost/test/public/');
 
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'parkify');
